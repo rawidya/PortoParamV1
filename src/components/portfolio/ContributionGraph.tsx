@@ -69,7 +69,7 @@ export const ContributionGraph: React.FC = () => {
   const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   return (
-    <section className="mt-8 md:mt-12">
+    <section className="mt-12 md:mt-14">
       <div className="space-y-3">
         {/* Top Year Selector Buttons */}
         <div className="flex items-center justify-between">

@@ -1,25 +1,40 @@
 {
   "pages": {
-    "/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/page.js"
+    "/_not-found/page": [
+      "static/chunks/webpack-297e748a043675e2.js",
+      "static/chunks/fd9d1056-82795d92eb6afc70.js",
+      "static/chunks/117-0bf482bba528da1d.js",
+      "static/chunks/main-app-15ecfc66ec007a30.js",
+      "static/chunks/app/_not-found/page-5873ab6a9515aafb.js"
     ],
     "/layout": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/css/app/layout.css",
-      "static/chunks/app/layout.js"
+      "static/chunks/webpack-297e748a043675e2.js",
+      "static/chunks/fd9d1056-82795d92eb6afc70.js",
+      "static/chunks/117-0bf482bba528da1d.js",
+      "static/chunks/main-app-15ecfc66ec007a30.js",
+      "static/css/b66fcccc0fad0723.css",
+      "static/css/4a095982ff95454b.css",
+      "static/chunks/196-eb4375498ae94691.js",
+      "static/chunks/app/layout-b7cbb91e095ea76d.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-297e748a043675e2.js",
+      "static/chunks/fd9d1056-82795d92eb6afc70.js",
+      "static/chunks/117-0bf482bba528da1d.js",
+      "static/chunks/main-app-15ecfc66ec007a30.js",
+      "static/chunks/196-eb4375498ae94691.js",
+      "static/chunks/292-0825beeb1021acec.js",
+      "static/chunks/584-b64933cf0c59ccaf.js",
+      "static/chunks/app/page-e6a581ef54340d24.js"
     ],
     "/writeups/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/writeups/page.js"
-    ],
-    "/_not-found/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/_not-found/page.js"
+      "static/chunks/webpack-297e748a043675e2.js",
+      "static/chunks/fd9d1056-82795d92eb6afc70.js",
+      "static/chunks/117-0bf482bba528da1d.js",
+      "static/chunks/main-app-15ecfc66ec007a30.js",
+      "static/chunks/196-eb4375498ae94691.js",
+      "static/chunks/584-b64933cf0c59ccaf.js",
+      "static/chunks/app/writeups/page-3ea5a0d44732ee11.js"
     ]
   }
 }

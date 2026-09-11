@@ -11,11 +11,11 @@ import { HitMeUpFooter } from "@/components/portfolio/HitMeUpFooter";
 export default function Home() {
   return (
     <main className="max-w-2xl mx-auto px-6 md:px-0">
-      {/* Top Section: Year Selector + GitHub Contribution Heatmap */}
-      <ContributionGraph />
-
-      {/* Hero / Intro: Name, Alias, Highlighted Bio */}
+      {/* Hero / Intro: Profile Picture, Name, Alias, Highlighted Bio */}
       <HeroSection />
+
+      {/* GitHub Contribution Heatmap */}
+      <ContributionGraph />
 
       {/* Skill Sets: Categories matched to real GitHub repositories */}
       <SkillSets />
