@@ -25,6 +25,15 @@ export const metadata: Metadata = {
   title: "Parama's Space | Parama Rawidya",
   description:
     "Personal portfolio of Parama Rawidya. Focused on Web Development, Cyber Security, and Cloud technologies.",
+  icons: {
+    icon: [
+      { url: "/logo.png?v=3", type: "image/png" },
+      { url: "/icon.png?v=3", type: "image/png" },
+      { url: "/favicon.ico?v=3" },
+    ],
+    shortcut: "/logo.png?v=3",
+    apple: "/logo.png?v=3",
+  },
   keywords: [
     "Parama Rawidya",
     "Portfolio",
@@ -58,6 +67,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${serifFont.variable} ${sansFont.variable} scroll-smooth`} suppressHydrationWarning>
       <head>
+        <link rel="icon" type="image/png" href="/logo.png?v=3" />
+        <link rel="shortcut icon" type="image/png" href="/logo.png?v=3" />
+        <link rel="apple-touch-icon" href="/logo.png?v=3" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

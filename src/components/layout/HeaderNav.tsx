@@ -48,10 +48,14 @@ export const HeaderNav: React.FC = () => {
         <div className="flex items-center gap-5">
           <Link
             href="/"
-            className="flex items-center gap-2 text-zinc-900 dark:text-zinc-100 transition-colors duration-200 text-sm font-serif italic"
+            className="flex items-center gap-2.5 text-zinc-900 dark:text-zinc-100 transition-colors duration-200 text-sm font-serif italic group"
           >
-            <span className="w-2 h-2 rounded-full bg-zinc-900 dark:bg-zinc-100 inline-block"></span>
-            <span>rawidya</span>
+            <img
+              src="/logo.png"
+              alt="Logo"
+              className="w-5 h-5 object-contain transition-transform duration-300 group-hover:scale-110"
+            />
+            <span className="font-medium">rawidya</span>
           </Link>
 
           <div className="hidden sm:flex items-center gap-4 text-xs font-sans text-zinc-500 dark:text-zinc-400">
