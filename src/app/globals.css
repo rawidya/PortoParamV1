@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #18181b;
+  --dimmed: #71717a;
+  --border: #e4e4e7;
+  --accent: #f4f4f5;
+  --contrib-empty: #ebedf0;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --dimmed: #a1a1aa;
+  --border: #27272a;
+  --accent: #18181b;
+  --contrib-empty: #27272a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #fef08a;
+  color: #18181b;
+}
+
+.dark ::selection {
+  background-color: rgba(120, 53, 15, 0.4);
+  color: #fde68a;
+}
+
+/* Custom delicate scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
+
+/* Pulse animation for current role indicator */
+@keyframes soft-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.92);
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Sound wave equalizer bar animation */
+@keyframes sound-bar-1 {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+
+@keyframes sound-bar-2 {
+  0%, 100% { height: 12px; }
+  50% { height: 6px; }
+}
+
+@keyframes sound-bar-3 {
+  0%, 100% { height: 6px; }
+  50% { height: 16px; }
+}
+
+.animate-sound-1 {
+  animation: sound-bar-1 1s ease-in-out infinite;
+}
+
+.animate-sound-2 {
+  animation: sound-bar-2 0.8s ease-in-out infinite 0.2s;
+}
+
+.animate-sound-3 {
+  animation: sound-bar-3 1.1s ease-in-out infinite 0.4s;
+}

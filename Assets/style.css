@@ -1,0 +1,1109 @@
+:root {
+  --background: #060608;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #dc2626;
+  --accent-glow: rgba(220, 38, 38, 0.15);
+  --sidebar: #0f0f14;
+  --border: #1e293b;
+  --card-bg: rgba(12, 12, 16, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --hero-bg: #060608;
+  --mesh-opacity: 0.04;
+}
+
+[data-theme="light"] {
+  --background: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #dc2626;
+  --accent-glow: rgba(220, 38, 38, 0.08);
+  --sidebar: #f1f5f9;
+  --border: #cbd5e1;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --hero-bg: #f8fafc;
+  --mesh-opacity: 0.04;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Glassmorphism Utility */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--glass-border);
+}
+
+/* Background Decorations */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 2px 2px, var(--text) 1px, transparent 0);
+  background-size: 40px 40px;
+  opacity: var(--mesh-opacity);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bg-glow {
+  position: fixed;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: -2;
+  animation: float 20s infinite alternate ease-in-out;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(-10%, -10%);
+  }
+
+  100% {
+    transform: translate(20%, 20%);
+  }
+}
+
+/* Reveal on Scroll Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Professional Card Styling */
+.card-premium {
+  border-radius: 2rem;
+  padding: 2rem;
+  transition: all 0.5s ease;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+}
+
+.card-premium:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px -15px var(--accent-glow);
+  border-color: var(--accent);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+
+
+.theme-toggle-btn {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.1);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+/* ─── Certificate Cards ─────────────────────────────────── */
+.cert-card {
+  position: relative;
+  border-radius: 2rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px -15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: var(--accent);
+  box-shadow: 0 30px 60px -20px var(--accent-glow), 0 0 0 1px var(--accent);
+}
+
+.cert-img-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+  flex-shrink: 0;
+}
+
+.cert-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+}
+
+.cert-card:hover .cert-img-wrap img {
+  transform: scale(1.12);
+}
+
+/* gradient overlay on image */
+.cert-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+
+/* Ribbon badge */
+.cert-ribbon {
+  position: absolute;
+  top: 16px;
+  left: -6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 14px 4px 14px;
+  border-radius: 0 6px 6px 0;
+  z-index: 2;
+  box-shadow: 3px 3px 12px rgba(0,0,0,0.25);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 6px 50%);
+}
+
+/* Shimmer sweep on hover */
+.cert-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.06), transparent);
+  transition: left 0.6s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+.cert-card:hover::before {
+  left: 130%;
+}
+
+.cert-body {
+  padding: 1.5rem 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.cert-issuer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.cert-issuer-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.cert-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.3;
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  transition: color 0.3s;
+}
+
+.cert-card:hover .cert-title {
+  color: var(--accent);
+}
+
+.cert-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.cert-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 1rem;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.cert-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px var(--accent);
+}
+
+/* placeholder cert card (no image) */
+.cert-placeholder {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 70%);
+  border-bottom: 1px solid var(--glass-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-placeholder-text {
+  font-size: 3.5rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--accent);
+  opacity: 0.35;
+  font-family: 'Outfit', sans-serif;
+  transition: transform 0.4s, opacity 0.4s;
+  user-select: none;
+}
+.cert-card:hover .cert-placeholder-text {
+  transform: scale(1.2);
+  opacity: 0.55;
+}
+
+/* ─── Project Cards ──────────────────────────────────────── */
+.project-card {
+  position: relative;
+  border-radius: 2rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px -15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.project-card:hover {
+  transform: translateY(-10px) scale(1.015);
+  border-color: var(--accent);
+  box-shadow: 0 30px 60px -20px var(--accent-glow), 0 0 0 1px var(--accent);
+}
+
+/* top gradient bar */
+.project-card-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #8b5cf6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 0 0 4px 4px;
+}
+.project-card:hover .project-card-bar {
+  transform: scaleX(1);
+}
+
+/* shimmer on project card */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.05), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.project-card:hover::before {
+  left: 130%;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.lang-badge {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1px solid;
+}
+
+/* Language color map */
+.lang-js   { background: rgba(247,220,111,0.15); color: #f7dc6f; border-color: rgba(247,220,111,0.3); }
+.lang-ts   { background: rgba(49,120,198,0.15);  color: #3178c6; border-color: rgba(49,120,198,0.3);  }
+.lang-py   { background: rgba(53,114,165,0.15);  color: #3572a5; border-color: rgba(53,114,165,0.3);  }
+.lang-php  { background: rgba(79,93,149,0.15);   color: #4f5d95; border-color: rgba(79,93,149,0.3);   }
+.lang-html { background: rgba(227,76,38,0.15);   color: #e34c26; border-color: rgba(227,76,38,0.3);   }
+.lang-css  { background: rgba(86,61,124,0.15);   color: #563d7c; border-color: rgba(86,61,124,0.3);   }
+.lang-go   { background: rgba(0,173,216,0.15);   color: #00add8; border-color: rgba(0,173,216,0.3);   }
+.lang-rs   { background: rgba(222,165,132,0.15); color: #dea584; border-color: rgba(222,165,132,0.3); }
+.lang-default { background: var(--accent-glow);  color: var(--accent); border-color: rgba(37,99,235,0.25); }
+
+.project-stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* Section glow accent line */
+.section-accent-line {
+  display: inline-block;
+  width: 3px;
+  height: 1.2em;
+  border-radius: 99px;
+  background: var(--accent);
+  vertical-align: middle;
+  margin-right: 0.6rem;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* Cert section header chips */
+.section-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-chip {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 99px;
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  backdrop-filter: blur(8px);
+}
+
+/* ─── Interactive Terminal Widget ────────────────────────── */
+.terminal-container {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.terminal-container:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 25px -5px var(--accent-glow), 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Custom mini scrollbar for terminal */
+#terminal-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+#terminal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#terminal-body::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 2px;
+}
+
+#terminal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ─── Arlecchino Theme Variables Customizations ─────────── */
+.theme-arlecchino {
+  --accent: #dc2626 !important;
+  --accent-glow: rgba(220, 38, 38, 0.2) !important;
+}
+
+/* Custom styled badge headers inside project vault */
+.project-card img {
+  filter: grayscale(10%) contrast(105%);
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+.project-card:hover img {
+  filter: grayscale(0%) contrast(100%);
+}
+
+/* ─── Harlequin Background Overlay ──────────────────────── */
+.harlequin-overlay {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(45deg, rgba(220,38,38,0.015) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(220,38,38,0.015) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(220,38,38,0.015) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(220,38,38,0.015) 75%);
+  background-size: 60px 60px;
+  background-position: 0 0, 0 30px, 30px -30px, -30px 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ─── Glitch Name Effect ─────────────────────────────────── */
+@keyframes glitch-skew {
+  0%, 85%, 100% { transform: skewX(0deg); }
+  87%           { transform: skewX(-2deg); }
+  89%           { transform: skewX(2deg); }
+  91%           { transform: skewX(0deg); }
+}
+
+@keyframes glitch-red {
+  0%, 85%, 100% {
+    text-shadow: none;
+    clip-path: none;
+  }
+  87% {
+    text-shadow: -3px 0 #dc2626, 3px 0 rgba(220,38,38,0.3);
+    clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+  }
+  89% {
+    text-shadow: 3px 0 #dc2626;
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  }
+  91% {
+    text-shadow: none;
+    clip-path: none;
+  }
+}
+
+.glitch-name {
+  display: inline-block;
+  animation: glitch-skew 10s infinite;
+  position: relative;
+}
+
+.glitch-name::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  animation: glitch-red 10s infinite;
+  pointer-events: none;
+}
+
+/* ─── Rotating Quote ─────────────────────────────────────── */
+.hero-quote {
+  min-height: 2.5rem;
+  transition: opacity 0.5s ease;
+}
+
+/* ─── Knave Badge ────────────────────────────────────────── */
+.knave-badge {
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  background: rgba(220, 38, 38, 0.04);
+  padding: 6px 14px;
+  border-radius: 99px;
+  backdrop-filter: blur(8px);
+}
+
+.diamond-red {
+  color: #dc2626;
+  font-size: 10px;
+}
+
+/* ─── Cinzel Font Utility ────────────────────────────────── */
+.font-cinzel { font-family: 'Cinzel', serif; }
+
+/* ─── Arlecchino Quote Card ──────────────────────────────── */
+.arlecchino-quote-card {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border-left: 3px solid #dc2626;
+  background: rgba(220, 38, 38, 0.04);
+  backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+.arlecchino-quote-card::before {
+  content: '♦';
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 4rem;
+  color: rgba(220,38,38,0.04);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ─── Diamond Dividers ───────────────────────────────────── */
+.diamond-divider {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 2rem 0;
+  overflow: hidden;
+}
+
+.diamond-divider::before,
+.diamond-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(220,38,38,0.2), transparent);
+}
+
+.diamond-divider span {
+  color: #dc2626;
+  font-size: 12px;
+  padding: 0 1rem;
+  opacity: 0.6;
+  animation: pulse-diamond 3s ease-in-out infinite;
+}
+
+@keyframes pulse-diamond {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.3); }
+}
+
+/* ─── Hero Buttons ───────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #dc2626;
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(220,38,38,0.3);
+}
+
+.btn-primary:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(220,38,38,0.4);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  background: var(--card-bg);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+  transform: translateY(-2px);
+}
+
+/* ─── Terminal Header Override ───────────────────────────── */
+.terminal-header {
+  background: rgba(220,38,38,0.04);
+  border-bottom: 1px solid rgba(220,38,38,0.1);
+}
+
+/* ─── Card Hover Red Glow ────────────────────────────────── */
+.project-card:hover {
+  border-color: rgba(220,38,38,0.3) !important;
+  box-shadow: 0 30px 60px -20px rgba(220,38,38,0.12), 0 0 0 1px rgba(220,38,38,0.15) !important;
+}
+
+.cert-card:hover {
+  border-color: rgba(220,38,38,0.3) !important;
+  box-shadow: 0 30px 60px -20px rgba(220,38,38,0.12) !important;
+}
+
+/* ─── Hearth Emblem (Footer) ─────────────────────────────── */
+.hearth-emblem {
+  width: 80px; height: 80px;
+  border: 1px solid rgba(220,38,38,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(220,38,38,0.05);
+  animation: hearth-pulse 4s ease-in-out infinite;
+}
+
+@keyframes hearth-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.1); }
+  50%       { box-shadow: 0 0 0 12px rgba(220,38,38,0); }
+}
+
+/* ─── Footer CTA Button ──────────────────────────────────── */
+.footer-cta-btn {
+  background: #dc2626;
+  color: #fff;
+  padding: 18px 48px;
+  border-radius: 16px;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 12px 32px rgba(220,38,38,0.35);
+}
+
+.footer-cta-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 16px 40px rgba(220,38,38,0.5);
+}
+
+}
+
+/* ─── Footer Links ───────────────────────────────────────── */
+.footer-link {
+  color: var(--text-muted);
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.footer-link:hover { color: #dc2626; }
+
+/* ─── Easter Egg trigger pulse ───────────────────────────── */
+.easter-trigger:hover {
+  letter-spacing: 0.7em;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ARLECCHINO BESPOKE GOTHIC & PENTESTER CLI EXTENSIONS
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Gothic Harlequin HUD Corner Brackets ────────────────── */
+.harlequin-corner {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 999;
+  border-color: #dc2626;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+.harlequin-corner.top-left {
+  top: 12px; left: 12px;
+  border-top: 2px solid #dc2626;
+  border-left: 2px solid #dc2626;
+}
+.harlequin-corner.top-right {
+  top: 12px; right: 12px;
+  border-top: 2px solid #dc2626;
+  border-right: 2px solid #dc2626;
+}
+.harlequin-corner.bottom-left {
+  bottom: 12px; left: 12px;
+  border-bottom: 2px solid #dc2626;
+  border-left: 2px solid #dc2626;
+}
+.harlequin-corner.bottom-right {
+  bottom: 12px; right: 12px;
+  border-bottom: 2px solid #dc2626;
+  border-right: 2px solid #dc2626;
+}
+
+/* ─── Scythe Canvas ──────────────────────────── */
+#scythe-slash-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* ─── Clip-path Harlequin Shaped Elements ────────────────── */
+.clip-harlequin {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+.btn-harlequin-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  color: #ffffff;
+  padding: 14px 28px;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-harlequin-primary:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(220, 38, 38, 0.5);
+}
+
+.btn-harlequin-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(220, 38, 38, 0.05);
+  color: var(--text);
+  padding: 14px 28px;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-harlequin-secondary:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ─── Crimson Moon Visual Element in Hero ────────────────── */
+.crimson-moon-container {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%);
+  width: 420px;
+  height: 420px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.crimson-moon {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 35% 35%, #ef4444 0%, #dc2626 30%, #7f1d1d 65%, #000000 95%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 60px rgba(220, 38, 38, 0.4),
+    inset -30px -30px 60px rgba(0,0,0,0.9),
+    inset 15px 15px 30px rgba(254, 202, 202, 0.3);
+  animation: moon-pulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes moon-pulse {
+  0% { transform: scale(0.98); box-shadow: 0 0 50px rgba(220, 38, 38, 0.3), inset -30px -30px 60px rgba(0,0,0,0.9); }
+  100% { transform: scale(1.03); box-shadow: 0 0 80px rgba(220, 38, 38, 0.6), inset -30px -30px 60px rgba(0,0,0,0.9); }
+}
+
+/* ─── Interactive Constellation Skill Tree ("Ignis Purgatorius") ─── */
+.constellation-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  background: radial-gradient(circle at center, rgba(220,38,38,0.06) 0%, transparent 70%);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.constellation-node {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  margin-top: -27px;
+  background: var(--card-bg);
+  border: 2px solid #dc2626;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.3);
+  z-index: 10;
+}
+
+.constellation-node:hover,
+.constellation-node.active {
+  transform: scale(1.25) rotate(45deg);
+  background: #dc2626;
+  box-shadow: 0 0 30px rgba(220, 38, 38, 0.8);
+}
+
+.constellation-node:hover i,
+.constellation-node.active i {
+  color: #ffffff !important;
+  transform: rotate(-45deg);
+}
+
+.constellation-node i {
+  transition: transform 0.4s ease, color 0.4s ease;
+}
+
+.constellation-line {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(220,38,38,0.2), #dc2626, rgba(220,38,38,0.2));
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow: 0 0 8px rgba(220,38,38,0.5);
+}
+
+.constellation-modal {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-left: 4px solid #dc2626;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+/* ─── Advanced Pentester CLI Terminal ────────────────────── */
+.pentest-cli-box {
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  background: rgba(8, 8, 12, 0.95);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(220, 38, 38, 0.1);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.pentest-cli-box.fullscreen {
+  position: fixed !important;
+  inset: 20px !important;
+  z-index: 99999 !important;
+  max-width: none !important;
+  height: calc(100vh - 40px) !important;
+  border-radius: 0.5rem !important;
+}
+
+.cli-command-chip {
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  color: #f8fafc;
+  font-family: monospace;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.cli-command-chip:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+  box-shadow: 0 0 10px rgba(220,38,38,0.5);
+}
+
+.cli-output-green { color: #22c55e; }
+.cli-output-red   { color: #ef4444; }
+.cli-output-cyan  { color: #38bdf8; }
+.cli-output-gold  { color: #eab308; }
+.cli-output-muted { color: #64748b; }
+
+/* ─── House of the Hearth Encrypted Contract Modal ───────── */
+.contract-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 4, 6, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.contract-modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.contract-card-parchment {
+  background: var(--card-bg);
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  border-top: 4px solid #dc2626;
+  max-width: 650px;
+  width: 100%;
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 0 30px 80px rgba(220, 38, 38, 0.25), 0 0 0 1px rgba(220, 38, 38, 0.2);
+  position: relative;
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contract-modal-backdrop.active .contract-card-parchment {
+  transform: translateY(0) scale(1);
+}
+
+.contract-input {
+  width: 100%;
+  background: rgba(220, 38, 38, 0.03);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  border-radius: 0.75rem;
+  padding: 12px 16px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contract-input:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.2);
+}
+
+.wax-seal-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b);
+  border: 2px solid #fecaca;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.wax-seal-btn:hover {
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: 0 12px 28px rgba(220, 38, 38, 0.7);
+}
+
+/* Audio control header button */
+.audio-toggle-btn {
+  background: rgba(220, 38, 38, 0.06);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  color: var(--text);
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-toggle-btn:hover {
+  background: rgba(220, 38, 38, 0.15);
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.audio-toggle-btn.playing {
+  color: #dc2626;
+  box-shadow: 0 0 12px rgba(220,38,38,0.5);
+  animation: pulse-audio 2s infinite alternate;
+}
+
+@keyframes pulse-audio {
+  0% { box-shadow: 0 0 5px rgba(220,38,38,0.3); }
+  100% { box-shadow: 0 0 15px rgba(220,38,38,0.8); }
+}
+
+
