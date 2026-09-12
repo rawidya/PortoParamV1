@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Headphones, HeadphoneOff, Volume2, Sparkles, Terminal, Moon, Sun } from "lucide-react";
-import { ambientPlayer } from "@/lib/ambientAudio";
+import { Headphones, HeadphoneOff, Volume2, Sparkles, Terminal, Moon, Sun, Music } from "lucide-react";
+import { ambientPlayer, TRACK_INFO } from "@/lib/ambientAudio";
 import { useTheme } from "@/components/common/ThemeProvider";
 
 export const HeaderNav: React.FC = () => {
@@ -20,16 +20,22 @@ export const HeaderNav: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!ambientPlayer) return;
+    const unsubscribe = ambientPlayer.subscribe((playing) => {
+      setIsPlaying(playing);
+    });
+    return () => unsubscribe();
+  }, []);
+
   const toggleMusic = () => {
     if (!ambientPlayer) return;
     if (isPlaying) {
       ambientPlayer.stop();
-      setIsPlaying(false);
     } else {
       ambientPlayer.start();
-      setIsPlaying(true);
       setShowTip(true);
-      setTimeout(() => setShowTip(false), 3500);
+      setTimeout(() => setShowTip(false), 4000);
     }
   };
 
@@ -110,7 +116,7 @@ export const HeaderNav: React.FC = () => {
           <button
             type="button"
             onClick={toggleMusic}
-            title={isPlaying ? "Click to pause music" : "Click to play soothing ambient lofi"}
+            title={isPlaying ? "Click to pause Emberfire" : "Click to play Emberfire - HOYO-MiX"}
             className="group flex items-center gap-2 py-1.5 px-3 rounded-full text-xs transition-all duration-200 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 cursor-pointer"
           >
             {isPlaying ? (
@@ -121,9 +127,9 @@ export const HeaderNav: React.FC = () => {
                     <span className="w-0.5 bg-emerald-500 rounded-full animate-sound-2"></span>
                     <span className="w-0.5 bg-emerald-500 rounded-full animate-sound-3"></span>
                   </div>
-                  <span className="font-medium text-zinc-800 dark:text-zinc-200">Playing lofi</span>
+                  <span className="font-medium text-zinc-800 dark:text-zinc-200">Playing Emberfire</span>
                 </div>
-                <Volume2 className="w-3.5 h-3.5 text-emerald-600 animate-soft-pulse ml-0.5" />
+                <Volume2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 animate-soft-pulse ml-0.5" />
               </>
             ) : (
               <>
@@ -139,7 +145,7 @@ export const HeaderNav: React.FC = () => {
           {showTip && (
             <div className="absolute top-10 right-0 z-50 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[11px] px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5 animate-in fade-in slide-in-from-top-1 duration-200 whitespace-nowrap">
               <Sparkles className="w-3 h-3 text-amber-400 dark:text-amber-600" />
-              <span>Playing synthesized ambient chords</span>
+              <span>Playing: Emberfire - HOYO-MiX</span>
             </div>
           )}
         </div>

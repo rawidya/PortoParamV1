@@ -1,83 +1,137 @@
-// Lightweight Web Audio API generator for relaxing ambient lofi coding sound
-class AmbientPlayer {
-  private ctx: AudioContext | null = null;
+// Background Audio Player for "Emberfire" by HOYO-MiX (feat. 希林娜依高)
+// Source: https://youtu.be/eA9PCA9AhSw
+
+export interface TrackMetadata {
+  title: string;
+  artist: string;
+  youtubeUrl: string;
+}
+
+export const TRACK_INFO: TrackMetadata = {
+  title: "Emberfire",
+  artist: "HOYO-MiX feat. 希林娜依高",
+  youtubeUrl: "https://youtu.be/eA9PCA9AhSw",
+};
+
+class AudioTrackPlayer {
+  private audio: HTMLAudioElement | null = null;
   private isPlaying = false;
-  private intervalId: any = null;
-  private gainNode: GainNode | null = null;
+  private listeners: Set<(playing: boolean) => void> = new Set();
+  private defaultVolume = 0.35;
 
-  start() {
-    if (this.isPlaying) return;
+  constructor() {
+    if (typeof window === "undefined") return;
+    this.initAudio();
+  }
+
+  private initAudio() {
+    if (this.audio) return;
     try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-      if (!AudioCtx) return;
-      this.ctx = new AudioCtx();
-      this.gainNode = this.ctx.createGain();
-      this.gainNode.gain.setValueAtTime(0.08, this.ctx.currentTime);
-      this.gainNode.connect(this.ctx.destination);
-      this.isPlaying = true;
+      this.audio = new Audio();
+      this.audio.loop = true;
+      this.audio.preload = "auto";
+      this.audio.volume = this.defaultVolume;
 
-      // Play soothing pentatonic chords in cycles
-      const chords = [
-        [261.63, 329.63, 392.0, 493.88], // Cmaj7
-        [220.0, 261.63, 329.63, 392.0],  // Am7
-        [174.61, 220.0, 261.63, 329.63], // Fmaj7
-        [196.0, 246.94, 293.66, 349.23], // G7
-      ];
+      // Select supported format: webm (opus) or m4a (aac)
+      const canPlayWebm = this.audio.canPlayType("audio/webm; codecs=opus");
+      if (canPlayWebm) {
+        this.audio.src = "/audio/emberfire.webm";
+      } else {
+        this.audio.src = "/audio/emberfire.m4a";
+      }
 
-      let chordIndex = 0;
-      const playNextChord = () => {
-        if (!this.ctx || !this.isPlaying) return;
-        const currentChord = chords[chordIndex % chords.length];
-        chordIndex++;
+      this.audio.addEventListener("play", () => {
+        this.isPlaying = true;
+        this.notifyListeners();
+      });
 
-        currentChord.forEach((freq, idx) => {
-          if (!this.ctx) return;
-          const osc = this.ctx.createOscillator();
-          const noteGain = this.ctx.createGain();
+      this.audio.addEventListener("pause", () => {
+        this.isPlaying = false;
+        this.notifyListeners();
+      });
 
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      this.audio.addEventListener("ended", () => {
+        this.isPlaying = false;
+        this.notifyListeners();
+      });
 
-          // Gentle envelope
-          const now = this.ctx.currentTime + idx * 0.15;
-          noteGain.gain.setValueAtTime(0.001, now);
-          noteGain.gain.exponentialRampToValueAtTime(0.04, now + 0.8);
-          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
-
-          osc.connect(noteGain);
-          if (this.gainNode) {
-            noteGain.connect(this.gainNode);
+      this.audio.addEventListener("error", (e) => {
+        console.warn("Audio playback error:", e);
+        // Fallback to m4a if webm failed
+        if (this.audio && !this.audio.src.endsWith(".m4a")) {
+          this.audio.src = "/audio/emberfire.m4a";
+          if (this.isPlaying) {
+            this.audio.play().catch(() => {});
           }
-
-          osc.start(now);
-          osc.stop(now + 3.4);
-        });
-      };
-
-      playNextChord();
-      this.intervalId = setInterval(playNextChord, 3600);
-    } catch (e) {
-      console.warn("Audio playback not allowed or not supported yet", e);
+        }
+      });
+    } catch (err) {
+      console.warn("Could not initialize audio player:", err);
     }
+  }
+
+  start(): Promise<void> | void {
+    if (typeof window === "undefined") return;
+    if (!this.audio) {
+      this.initAudio();
+    }
+    if (!this.audio) return;
+
+    return this.audio
+      .play()
+      .then(() => {
+        this.isPlaying = true;
+        this.notifyListeners();
+      })
+      .catch((err) => {
+        console.warn("Audio play prevented or interrupted:", err);
+        this.isPlaying = false;
+        this.notifyListeners();
+      });
   }
 
   stop() {
+    if (!this.audio) return;
+    this.audio.pause();
     this.isPlaying = false;
-    if (this.intervalId) {
-      clearInterval(this.intervalId);
-      this.intervalId = null;
-    }
-    if (this.ctx) {
-      try {
-        this.ctx.close();
-      } catch {}
-      this.ctx = null;
+    this.notifyListeners();
+  }
+
+  toggle() {
+    if (this.isPlaying) {
+      this.stop();
+    } else {
+      this.start();
     }
   }
 
-  getPlaying() {
+  getPlaying(): boolean {
     return this.isPlaying;
+  }
+
+  setVolume(volume: number) {
+    if (this.audio) {
+      this.audio.volume = Math.max(0, Math.min(1, volume));
+    }
+  }
+
+  subscribe(callback: (playing: boolean) => void): () => void {
+    this.listeners.add(callback);
+    callback(this.isPlaying);
+    return () => {
+      this.listeners.delete(callback);
+    };
+  }
+
+  private notifyListeners() {
+    this.listeners.forEach((listener) => {
+      try {
+        listener(this.isPlaying);
+      } catch (e) {
+        console.error(e);
+      }
+    });
   }
 }
 
-export const ambientPlayer = typeof window !== "undefined" ? new AmbientPlayer() : null;
+export const ambientPlayer = typeof window !== "undefined" ? new AudioTrackPlayer() : null;
