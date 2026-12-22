@@ -2,9 +2,9 @@
 
 Personal portfolio website for **Parama Widyadhana Putra Arif**, built with Next.js, TypeScript, and Tailwind CSS. It showcases my cybersecurity journey: skills, experience, achievements, CTF writeups, and articles.
 
-🌐 **Live:** [porto-param-v1.vercel.app](https://porto-param-v1.vercel.app/)
+ **Live:** [porto-param-v1.vercel.app](https://porto-param-v1.vercel.app/)
 
-## ✨ Features
+## Features
 
 - **Hero & about** — intro, role, social links, and downloadable CV.
 - **Skills & toolset** — categorized security tools, programming languages, frameworks, databases, and OS.
@@ -14,7 +14,7 @@ Personal portfolio website for **Parama Widyadhana Putra Arif**, built with Next
 - **Articles / thoughts** — short security articles with reader modal.
 - **GitHub contribution graph** and **dark/light theme** with optional ambient audio.
 
-## 🧰 Tech Stack
+## Tech Stack
 
 - [Next.js 14](https://nextjs.org/) (App Router) & React 18
 - TypeScript
@@ -22,7 +22,7 @@ Personal portfolio website for **Parama Widyadhana Putra Arif**, built with Next
 - `lucide-react` icons
 - Deployed on Vercel
 
-## 🚀 Getting Started
+## Getting Started
 
 ```bash
 git clone https://github.com/rawidya/PortoParamV1.git
@@ -39,7 +39,7 @@ npm run start   # run production server
 npm run lint    # lint
 ```
 
-## ✏️ Customizing Content
+## Customizing Content
 
 Most portfolio content is centralized in one file:
 
@@ -47,7 +47,7 @@ Most portfolio content is centralized in one file:
 - `src/data/rawidyaContributions.ts` — GitHub contribution graph data
 - `public/` — CV, certificates, writeup PDFs, images, and audio assets
 
-## 🗂️ Structure
+## Structure
 
 ```
 src/
@@ -61,6 +61,6 @@ src/
 public/                   # Static assets (certificates, CV, PDFs, images)
 ```
 
-## 📄 License
+## License
 
 Personal project — content and certificates belong to the author.
