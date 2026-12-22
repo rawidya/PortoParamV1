@@ -1,42 +1,66 @@
-# portoParamV1
+# PortoParamV1 — Personal Portfolio & CTF Writeup Showcase
 
-This template should help get you started developing with Vue 3 in Vite.
+Personal portfolio website for **Parama Widyadhana Putra Arif**, built with Next.js, TypeScript, and Tailwind CSS. It showcases my cybersecurity journey: skills, experience, achievements, CTF writeups, and articles.
 
-## Recommended IDE Setup
+🌐 **Live:** [porto-param-v1.vercel.app](https://porto-param-v1.vercel.app/)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## ✨ Features
 
-## Recommended Browser Setup
+- **Hero & about** — intro, role, social links, and downloadable CV.
+- **Skills & toolset** — categorized security tools, programming languages, frameworks, databases, and OS.
+- **Experience & education timeline** — internship and school history.
+- **Achievements & certifications** — CTF finalist awards, workshops, and certificates with preview modal.
+- **CTF writeups page** (`/writeups`) — writeup collection with challenge breakdowns and PDF reader modal.
+- **Articles / thoughts** — short security articles with reader modal.
+- **GitHub contribution graph** and **dark/light theme** with optional ambient audio.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## 🧰 Tech Stack
 
-## Type Support for `.vue` Imports in TS
+- [Next.js 14](https://nextjs.org/) (App Router) & React 18
+- TypeScript
+- Tailwind CSS
+- `lucide-react` icons
+- Deployed on Vercel
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## 🚀 Getting Started
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
+git clone https://github.com/rawidya/PortoParamV1.git
+cd PortoParamV1
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Open `http://localhost:3000`.
 
-```sh
-npm run build
+```bash
+npm run build   # production build
+npm run start   # run production server
+npm run lint    # lint
 ```
+
+## ✏️ Customizing Content
+
+Most portfolio content is centralized in one file:
+
+- `src/data/portfolioData.ts` — personal info, skills, achievements, experience, education, writeups, articles
+- `src/data/rawidyaContributions.ts` — GitHub contribution graph data
+- `public/` — CV, certificates, writeup PDFs, images, and audio assets
+
+## 🗂️ Structure
+
+```
+src/
+├── app/                  # Pages (home, /writeups, layout, globals)
+├── components/
+│   ├── common/           # ThemeProvider, SkillIcon
+│   ├── layout/           # HeaderNav, sidebars
+│   └── portfolio/        # Hero, Skills, Timeline, Achievements, Writeups...
+├── data/                 # Portfolio & contribution data
+└── lib/                  # Types, utilities, ambient audio
+public/                   # Static assets (certificates, CV, PDFs, images)
+```
+
+## 📄 License
+
+Personal project — content and certificates belong to the author.
