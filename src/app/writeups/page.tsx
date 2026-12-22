@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { WRITEUPS } from "@/data/portfolioData";
-import { ArrowLeft, Download, Flag, Terminal } from "lucide-react";
+import { ArrowLeft, Download, ExternalLink, Flag, Terminal } from "lucide-react";
 
 export default function WriteupsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -148,14 +148,22 @@ export default function WriteupsPage() {
                   Source file: {item.fileName}
                 </span>
                 <a
-                  href={item.fileUrl}
+                  href={encodeURI(item.fileUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  download
+                  download={item.fileUrl.toLowerCase().endsWith(".pdf") ? undefined : ""}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-medium transition-colors shadow-sm"
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download / View Official Writeup</span>
+                  {item.fileUrl.toLowerCase().endsWith(".pdf") ? (
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  ) : (
+                    <Download className="w-3.5 h-3.5" />
+                  )}
+                  <span>
+                    {item.fileUrl.toLowerCase().endsWith(".pdf")
+                      ? "View Official Writeup"
+                      : "Download Official Writeup"}
+                  </span>
                 </a>
               </div>
             )}

@@ -80,7 +80,7 @@ export const AchievementsSection: React.FC = () => {
           onClick={() => setSelectedAchievement(null)}
         >
           <div
-            className="relative w-full max-w-3xl max-h-[90vh] bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-200 dark:border-zinc-700 overflow-hidden flex flex-col"
+            className="relative w-full max-w-4xl max-h-[90vh] bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-200 dark:border-zinc-700 overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -129,25 +129,26 @@ export const AchievementsSection: React.FC = () => {
                   />
                 </div>
               ) : selectedAchievement.pdfUrl ? (
-                <div className="p-8 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-600 text-center space-y-3 bg-zinc-50 dark:bg-zinc-800/50">
-                  <FileText className="w-10 h-10 text-zinc-400 dark:text-zinc-500 mx-auto" />
-                  <div>
-                    <h4 className="font-medium text-sm text-zinc-800 dark:text-zinc-200">
-                      Official Certificate Document
-                    </h4>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                      Document is stored in PDF format.
-                    </p>
+                <div className="mt-4 space-y-3">
+                  <div className="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 shadow-sm bg-zinc-100 dark:bg-zinc-800">
+                    <iframe
+                      src={`${encodeURI(selectedAchievement.pdfUrl)}#view=FitH&toolbar=1&navpanes=0`}
+                      title={selectedAchievement.title}
+                      className="w-full h-[65vh] min-h-[400px] border-0"
+                    />
                   </div>
-                  <a
-                    href={selectedAchievement.pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
-                  >
-                    <span>Open PDF Document</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  <div className="flex items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+                    <span>Document is stored in PDF format. Scroll inside the viewer to read.</span>
+                    <a
+                      href={encodeURI(selectedAchievement.pdfUrl)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium transition-colors shrink-0"
+                    >
+                      <span>Open in new tab</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
               ) : null}
             </div>
